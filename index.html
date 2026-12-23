@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muti Seblak — Paketan & Prasmanan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFF8F0;
+      color: #2B1810;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #C81E1E, #EA580C);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(200, 30, 30, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(234, 88, 12, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#FFF8F0]/90 backdrop-blur border-b border-orange-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#C81E1E] to-[#F97316] flex items-center justify-center text-white font-extrabold shadow-md">
+          MS
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold leading-tight text-[#9B1C1C]">Muti Seblak</h1>
+          <p class="text-xs text-orange-700 font-medium">Seblak Paketan & Prasmanan</p>
+        </div>
+      </div>
+
+      <button onclick="openCart()" class="relative inline-flex items-center gap-2 bg-[#C81E1E] hover:bg-[#9B1C1C] text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-md transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 6h13M7 13L5.4 5M10 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z"/>
+        </svg>
+        <span class="hidden sm:inline">Keranjang</span>
+        <span id="cart-badge" class="bg-[#FFFBEB] text-[#C81E1E] text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 pt-6 pb-8">
+    <div class="bg-gradient-to-r from-[#C81E1E] via-[#DC2626] to-[#EA580C] rounded-3xl p-6 md:p-10 text-white shadow-xl grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full mb-4 tracking-wide">
+          Pedas Nampol • Bumbu Kencur Asli
+        </span>
+        <h2 class="text-3xl md:text-4xl font-extrabold leading-tight mb-3">
+          Pesan Seblak Paketan atau Racik Prasmanan Sesukamu!
+        </h2>
+        <p class="text-orange-100 text-sm md:text-base mb-6">
+          Pilih menu paket favorit atau ambil sendiri aneka topping favoritmu di menu Seblak Prasmanan. Bisa Dine-in maupun Delivery.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchTab('paketan'); document.getElementById('menu-section').scrollIntoView({behavior:'smooth'})" class="bg-[#FFFBEB] text-[#C81E1E] font-bold px-5 py-3 rounded-xl shadow hover:bg-orange-50 transition">
+            Lihat Seblak Paketan
+          </button>
+          <button onclick="switchTab('prasmanan'); document.getElementById('menu-section').scrollIntoView({behavior:'smooth'})" class="bg-orange-950/30 border border-white/30 text-white font-bold px-5 py-3 rounded-xl hover:bg-orange-950/50 transition">
+            Racik Prasmanan
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero SVG Illustration (Clean Bowl) -->
+      <div class="flex justify-center">
+        <svg viewBox="0 0 360 280" class="w-full max-w-sm drop-shadow-2xl" aria-label="Ilustrasi semangkuk seblak pedas">
+          <ellipse cx="180" cy="245" rx="125" ry="18" fill="rgba(0,0,0,0.22)" />
+          <!-- Bowl body -->
+          <path d="M55 125 C55 215, 110 242, 180 242 C250 242, 305 215, 305 125 Z" fill="#FFFBEB" stroke="#FED7AA" stroke-width="4" />
+          <path d="M68 158 C88 212, 130 228, 180 228 C230 228, 272 212, 292 158" fill="none" stroke="#EA580C" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+          <!-- Rim / Broth -->
+          <ellipse cx="180" cy="125" rx="125" ry="42" fill="#9B1C1C" stroke="#FFFBEB" stroke-width="6" />
+          <ellipse cx="180" cy="125" rx="115" ry="34" fill="#DC2626" />
+          <!-- Noodles -->
+          <path d="M105 125 Q130 100 160 124 T220 122 T260 126" fill="none" stroke="#FDE047" stroke-width="8" stroke-linecap="round" />
+          <path d="M98 135 Q135 115 170 138 T240 134" fill="none" stroke="#FACC15" stroke-width="7" stroke-linecap="round" />
+          <!-- Kerupuk -->
+          <circle cx="132" cy="116" r="14" fill="#FB923C" stroke="#FED7AA" stroke-width="3" />
+          <circle cx="226" cy="115" r="15" fill="#F97316" stroke="#FFEDD5" stroke-width="3" />
+          <!-- Bakso -->
+          <circle cx="168" cy="112" r="16" fill="#A16207" />
+          <circle cx="163" cy="107" r="4" fill="#D97706" />
+          <circle cx="204" cy="130" r="14" fill="#92400E" />
+          <!-- Egg -->
+          <ellipse cx="148" cy="136" rx="22" ry="13" fill="#FFFFFF" />
+          <circle cx="148" cy="135" r="7" fill="#F59E0B" />
+          <!-- Green veggies -->
+          <ellipse cx="242" cy="130" rx="14" ry="7" transform="rotate(-18 242 130)" fill="#16A34A" />
+          <ellipse cx="115" cy="132" rx="12" ry="6" transform="rotate(20 115 132)" fill="#22C55E" />
+          <!-- Chili slices -->
+          <circle cx="188" cy="112" r="4" fill="#7F1D1D" />
+          <circle cx="212" cy="108" r="3.5" fill="#FEF08A" />
+          <circle cx="176" cy="138" r="4" fill="#7F1D1D" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="menu-section" class="max-w-6xl mx-auto px-4 pb-24 w-full flex-1">
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-3 mb-8 bg-white p-2 rounded-2xl shadow-sm border border-orange-100 w-fit">
+      <button id="tab-paketan" onclick="switchTab('paketan')" class="tab-active px-6 py-2.5 rounded-xl font-bold text-sm transition">
+        Seblak Paketan
+      </button>
+      <button id="tab-prasmanan" onclick="switchTab('prasmanan')" class="text-orange-900 hover:bg-orange-50 px-6 py-2.5 rounded-xl font-bold text-sm transition">
+        Seblak Prasmanan
+      </button>
+    </div>
+
+    <!-- Section: Seblak Paketan -->
+    <section id="section-paketan">
+      <div class="mb-6">
+        <h3 class="text-2xl font-extrabold text-[#9B1C1C]">Seblak Paketan</h3>
+        <p class="text-sm text-orange-800">5 menu siap pesan dengan porsi pas dan bumbu kencur khas Muti Seblak.</p>
+      </div>
+      <div id="paketan-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Section: Seblak Prasmanan -->
+    <section id="section-prasmanan" class="hidden">
+      <div class="mb-6">
+        <h3 class="text-2xl font-extrabold text-[#9B1C1C]">Seblak Prasmanan</h3>
+        <p class="text-sm text-orange-800">
+          Racik sendiri topping favoritmu! Harga dasar kuah bumbu kencur: <span class="font-bold text-[#C81E1E]">Rp 5.000</span>.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6 items-start">
+        <!-- Topping Categories -->
+        <div id="prasmanan-categories" class="lg:col-span-2 space-y-6"></div>
+
+        <!-- Sticky Summary Panel -->
+        <div class="bg-white rounded-3xl p-6 shadow-lg border border-orange-100 lg:sticky lg:top-24">
+          <h4 class="text-lg font-extrabold text-[#9B1C1C] mb-4">Ringkasan Racikanmu</h4>
+
+          <div class="space-y-2 text-sm mb-4 max-h-48 overflow-y-auto pr-1" id="prasmanan-selected-list">
+            <p class="text-orange-700/70 italic">Belum ada topping dipilih.</p>
+          </div>
+
+          <div class="border-t border-orange-100 pt-3 space-y-2 text-sm mb-5">
+            <div class="flex justify-between">
+              <span class="text-orange-800">Bumbu Kencur Dasar</span>
+              <span class="font-semibold">Rp 5.000</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-orange-800">Total Topping</span>
+              <span id="prasmanan-topping-total" class="font-semibold">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-base font-extrabold text-[#C81E1E] pt-1">
+              <span>Estimasi Harga</span>
+              <span id="prasmanan-grand-total">Rp 5.000</span>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="space-y-3 mb-5">
+            <div>
+              <label class="block text-xs font-bold text-orange-900 mb-1">Level Pedas</label>
+              <select id="pras-level" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+                <option value="Level 0 (Tidak Pedas)">Level 0 (Tidak Pedas)</option>
+                <option value="Level 1 (Sedikit Pedas)">Level 1 (Sedikit Pedas)</option>
+                <option value="Level 2 (Sedang)" selected>Level 2 (Sedang)</option>
+                <option value="Level 3 (Pedas)">Level 3 (Pedas)</option>
+                <option value="Level 4 (Sangat Pedas)">Level 4 (Sangat Pedas)</option>
+                <option value="Level 5 (Super Nampol)">Level 5 (Super Nampol)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-orange-900 mb-1">Jenis Kuah</label>
+              <select id="pras-kuah" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400">
+                <option value="Nyemek">Nyemek</option>
+                <option value="Kuah Banjir">Kuah Banjir</option>
+                <option value="Kering/Tumis">Kering/Tumis</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-orange-900 mb-1">Catatan (Opsional)</label>
+              <input id="pras-note" type="text" placeholder="Contoh: tanpa sayur, lebih kencur" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" />
+            </div>
+          </div>
+
+          <button onclick="addPrasmananToCart()" class="w-full bg-gradient-to-r from-[#C81E1E] to-[#EA580C] hover:opacity-95 text-white font-bold py-3 rounded-xl shadow-md transition">
+            + Tambah Racikan ke Keranjang
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Kustomisasi Seblak Paketan -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <h4 id="modal-title" class="text-xl font-extrabold text-[#9B1C1C]"></h4>
+          <p id="modal-price" class="text-sm font-bold text-orange-600"></p>
+        </div>
+        <button onclick="closeCustomModal()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-orange-900 mb-1">Level Pedas</label>
+          <select id="modal-level" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm">
+            <option value="Level 0 (Tidak Pedas)">Level 0 (Tidak Pedas)</option>
+            <option value="Level 1 (Sedikit Pedas)">Level 1 (Sedikit Pedas)</option>
+            <option value="Level 2 (Sedang)" selected>Level 2 (Sedang)</option>
+            <option value="Level 3 (Pedas)">Level 3 (Pedas)</option>
+            <option value="Level 4 (Sangat Pedas)">Level 4 (Sangat Pedas)</option>
+            <option value="Level 5 (Super Nampol)">Level 5 (Super Nampol)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-orange-900 mb-1">Jenis Kuah</label>
+          <select id="modal-kuah" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm">
+            <option value="Nyemek">Nyemek</option>
+            <option value="Kuah Banjir">Kuah Banjir</option>
+            <option value="Kering/Tumis">Kering/Tumis</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-orange-900 mb-1">Catatan (Opsional)</label>
+          <input id="modal-note" type="text" placeholder="Contoh: ekstra daun jeruk" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <button onclick="confirmAddPaket()" class="w-full mt-6 bg-[#C81E1E] hover:bg-[#9B1C1C] text-white font-bold py-3 rounded-xl shadow transition">
+        Tambahkan ke Keranjang
+      </button>
+    </div>
+  </div>
+
+  <!-- Drawer Keranjang -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-[#FFF8F0] w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 bg-white border-b border-orange-100 flex justify-between items-center">
+        <h4 class="text-lg font-extrabold text-[#9B1C1C]">Keranjang Pesanan</h4>
+        <button onclick="closeCart()" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 bg-white border-t border-orange-100 space-y-3">
+        <!-- Service Type -->
+        <div>
+          <label class="block text-xs font-bold text-orange-900 mb-1">Tipe Layanan</label>
+          <select id="service-type" onchange="renderCart()" class="w-full rounded-xl border border-orange-200 px-3 py-2 text-sm">
+            <option value="Dine-in">D
